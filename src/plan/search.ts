@@ -7,7 +7,7 @@ import { OK_ONLY, passes } from "../search/passes";
 import type { RiskCost } from "../search/fallback";
 import {
   berthable,
-  crossable,
+  fallbackCrossable,
   fallbackWeight,
   riskyShortcut,
   strictWeight
@@ -389,7 +389,7 @@ async function searchTree(
   if (again && "path" in again) {
     return {
       ...again,
-      shortcut: riskyShortcut(tree, again.path, crossable),
+      shortcut: riskyShortcut(tree, again.path, fallbackCrossable),
       ...pulling(again.path, fallbackWith, true),
       fallback: strict.reason
     };

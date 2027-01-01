@@ -1,6 +1,6 @@
 import type { LonLat } from "../foundation/geo";
 import type { SessionResult, Verdict } from "../oracle/contract";
-import { crossable } from "../search/fallback";
+import { fallbackCrossable } from "../search/fallback";
 import { strictMode } from "./modes";
 import type { PlanOptions } from "./options";
 import type { SearchOutcome } from "./search";
@@ -96,7 +96,7 @@ function atRequestCorridor(
   cap = Infinity
 ): Promise<SessionResult<{ checked?: AtRequest; work: number }>> {
   const joins = strictMode(st.rule).joins;
-  const holds = (v: Verdict): boolean => joins(v) || (fallback && crossable(v));
+  const holds = (v: Verdict): boolean => joins(v) || (fallback && fallbackCrossable(v));
   return st.api.session(st.params, st.signal, (s) => {
     const spent = (): boolean => s.work() >= cap;
     const wide: boolean[] = [];

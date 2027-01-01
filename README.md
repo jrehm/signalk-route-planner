@@ -120,7 +120,8 @@ When no route passes the check, the panel says why: land or shoals close every w
 through is water the check cannot verify (no chart coverage or an unassessed survey), the start
 or destination is not in water the check passes, or the search reached its work limit. The panel then offers **Show the lowest-risk route, risky
 legs marked**: the lowest risk-weighted route through charted water, never over land, its risky
-legs marked by the route check.
+legs marked by the route check. It may pass under a bridge or overhead cable whose clearance the
+chart does not give, that leg marked `unverified`.
 
 Click a leg in the panel's table to zoom the chart to it. The leg is drawn on the chart, with a
 mark at its worst point unless it is `ok`.

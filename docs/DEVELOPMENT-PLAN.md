@@ -1065,8 +1065,9 @@ or a wait the request asks for.
   signalk-underkeel's air margin (its **Air margin** setting).
   signalk-underkeel holds every box, leg and route check to it, and to the hard rules below, at
   the window's highest water (its plan §4.11, feature `objects`), so a square under a bridge too
-  low for the mast is never free, and its flags, `AIR_DRAFT` and `CLEARANCE_UNKNOWN`, are not
-  ones the fallback crosses. A request with an air height to a provider without `objects` is
+  low for the mast is never free, and its flag, `AIR_DRAFT`, is not one the fallback crosses. The
+  fallback alone crosses a bridge of unknown clearance (`CLEARANCE_UNKNOWN`), its leg left
+  `unverified` (proposed in #62). A request with an air height to a provider without `objects` is
   refused (503) rather than planned past the bridges; a trip planned on an index the provider
   prepared for it keeps the provider's `objects`. Sessions also list the chart objects in a box,
   for the preferences below; signalk-underkeel's planning API (its plan §4.11) defines that

@@ -22,13 +22,13 @@ export const RISK_WEIGHT = 1000;
 export const UNVERIFIED_WEIGHT = 100;
 
 /**
- * The only flags the fallback crosses: they say how the depth was charted or how the
+ * The flags every plan may cross where it takes water short of `ok`: they say how the depth was charted or how the
  * water level was taken, not that the water is closed. Any other flag closes the square:
  * `LAND`, `LAND_CROSSED` (a leg's own line over land), `NO_COVERAGE`, `BOX_TOO_LARGE` (never
  * queried), `TOO_LONG_FOR_ONE_LEG` (never checked) and any flag not listed here, such as an entry-prohibited area (`ENTRY_PROHIBITED`),
  * a traffic lane crossed the wrong way (`TSS_WRONG_WAY`, AGENTS.md invariant 4), or a bridge
  * or overhead cable too low for the boat or of unknown clearance (`AIR_DRAFT`,
- * `CLEARANCE_UNKNOWN`).
+ * `CLEARANCE_UNKNOWN`; the lowest-risk route alone crosses the latter, `fallbackCrossable`).
  */
 const CROSSABLE = new Set([
   "UNASSESSED",
@@ -44,6 +44,15 @@ const CROSSABLE = new Set([
 /** True when the fallback may cross water with this verdict. */
 export function crossable(v: Pick<Verdict, "flags">): boolean {
   return v.flags.every((f) => CROSSABLE.has(f));
+}
+
+/**
+ * True when the lowest-risk route may cross water with this verdict: what `crossable` allows, and
+ * a bridge or overhead cable whose clearance the chart does not give. The route check keeps such
+ * a leg `unverified`. One known to be too low (`AIR_DRAFT`) stays closed.
+ */
+export function fallbackCrossable(v: Pick<Verdict, "flags">): boolean {
+  return crossable({ flags: v.flags.filter((f) => f !== "CLEARANCE_UNKNOWN") });
 }
 
 /**
@@ -80,7 +89,7 @@ export function fallbackWeight(n: QuadNode, cost?: RiskCost): number {
   if (
     (n.state !== "blocked" && n.state !== "unverified" && n.state !== "marginal") ||
     !v ||
-    !crossable(v)
+    !fallbackCrossable(v)
   ) {
     return Infinity;
   }
